@@ -73,22 +73,6 @@ class MqttState:
 
 		return json.dumps(d, indent=4)
 
-#	def limit_off(self):
-#		print("in limit_off")
-#		self.limit = 0
-#		v = sma_utils.read_power_limit()
-#		print("limit is set to", v)
-#		sma_utils.limit_off()
-#		sma_utils.set_power_limit(1500)
-
-#	def set_limit(self, cut):
-#		print("in set_limit")
-#		v = sma_utils.read_power_limit()
-#		print("limit is set to", v)
-#		new = 1500 - cut
-#		if new < 0: new = 0
-#		sma_utils.set_power_limit(new)
-
 	def __str__(self):
 		dt = datetime.fromtimestamp(self.P1_timestamp)
 		date = dt.strftime("%Y-%m-%d %H:%M:%S")
