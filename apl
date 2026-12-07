@@ -87,46 +87,11 @@ def on_message(client, userdata, msg):
 		ms_apl.update_needs(userdata)
 		userdata.dirty = True
 
-# def format_ts(ts):
-# 	dt = datetime.fromtimestamp(ts)
-# 	return(dt.strftime("%Y-%m-%d %H:%M:%S"))
-# 
-# def check_times(now, state):
-# 	now_string = format_ts(now)
-# 
-# # 	with state.lock:
-# 		print("SMA", now_string, format_ts(state.SMA_timestamp), now - state.SMA_timestamp )
-# 		print("boiler", now_string, format_ts(state.boiler_timestamp), now - state.boiler_timestamp )
-# 		print("BMS", now_string, format_ts(state.BMS_timestamp), now - state.BMS_timestamp )
-# 		print("P1", now_string, format_ts(state.P1_timestamp), now - state.P1_timestamp )
-# 		sys.stdout.flush()
-# 
-#		if now - state.boiler_timestamp > 20: 
-#			print("ERROR: boiler timestamp too old", now_string, format_ts(state.boiler_timestamp), now - state.boiler_timestamp )
-#			return False
-#		if now - state.BMS_timestamp > 10: 
-#			print("ERROR: BMS timestamp too old", now_string, format_ts(state.BMS_timestamp), now - state.BMS_timestamp )
-#			return False
-#		if now - state.P1_timestamp > 10: 
-#			print("ERROR: P1 timestamp too old", now_string, format_ts(state.P1_timestamp), now - state.P1_timestamp )
-#			return False
-#		if now - state.SMA_timestamp > 10: 
-#			print("ERROR: SMA timestamp too old", now_string, format_ts(state.SMA_timestamp), now - state.SMA_timestamp )
-#			return False
-#		return True
-
 parser = argparse.ArgumentParser()
 parser.add_argument('--verbose', '-v', action='store_true')
 parser.add_argument('--dry', action='store_true')
 args = parser.parse_args()
 VERBOSE = args.verbose
-
-#parser.add_argument('--charge', action='store_true')
-#parser.add_argument('--force', action='store_true')
-#parser.add_argument('--discharge', action='store_true')
-#parser.add_argument('--sun', action='store_true')
-#parser.add_argument('--quiet','-q', action='store_true')
-#parser.add_argument('--safe', action='store_true')
 
 state = MqttState()
 client = mqtt.Client(userdata=state)
@@ -270,11 +235,6 @@ while True:
 		print("APL is set and generation too far of current demand -> release APL")
 		sma_apl.release() # waits automatically
 		continue
-
-#	if sma_apl.is_set()  and  GENERATION < sma_apl.apl_value() - 250:
-#		print("APL is set, but generation is not met -> turn APL off")
-#		sma_apl.release() # waits automatically
-#		continue
 
 	if sma_apl.is_set():  # tweak and refresh
 		print("APL is set and enough -> tweak")
