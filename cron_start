@@ -1,0 +1,12 @@
+#!/bin/bash
+
+if [ -f /home/markjoe/apl/.lock ]; then
+#	echo "File lock exists"
+	exit
+fi
+
+ps -aux | grep python | grep apl | grep -v grep > /dev/null
+if [ $? -ne 0 ]; then
+	touch /home/markjoe/APL/.lock
+	nohup /home/markjoe/APL/apl < /dev/null > /home/markjoe/APL/logs/apl_$(date -d "today" +"%Y%m%d-%H%M").log 2>&1 & disown
+fi
